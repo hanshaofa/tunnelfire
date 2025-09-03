@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lkt.tunnelFire.web.user.mapper.SysOrgMapper">
+    <select id="getAllOrgInfo" resultType="com.lkt.tunnelFire.web.user.vo.OrgInfoVO">
+        select * from sys_org
+        where id != 1
+        and sys_org.is_del=0
+    </select>
+
+    <select id="getAllOrgEntity" resultType="com.lkt.tunnelFire.web.user.entity.SysOrg">
+        select * from sys_org
+        where 1 = 1
+        and sys_org.is_del=0
+    </select>
+
+    <select id="getOrgDetail" resultType="com.lkt.tunnelFire.web.user.entity.SysOrg">
+        select * from sys_org
+        where 1 = 1
+
+        and sys_org.is_del=0
+        and id = #{id}
+    </select>
+</mapper>

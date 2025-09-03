@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.lkt.tunnelFire.web.user.mapper.SysWarningMapper">
+    <select id="getWarnDetail" resultType="com.lkt.tunnelFire.web.user.entity.SysWarning">
+        select * from sys_warning where id = #{id}
+    </select>
+
+    <select id="listAllotBorrowUnReads" resultType="com.lkt.tunnelFire.web.user.vo.BusinessWarningVO">
+        select a.type,
+                a.create_by,
+                b.*
+        from sys_warning a,
+             business_warning_ref b
+        where a.id = b.sys_warn_id
+          and b.business_type in ("allot", "borrow")
+          and a.status = 0
+          <if test="typeList != null">
+              and a.type in
+              <foreach collection="typeList" index="index" item="id" separator="," close=")" open="(">
+                  #{id}
+              </foreach>
+          </if>
+          <if test="list !=null">
+              and a.create_by in
+              <foreach collection="list" index="index" item="id" separator="," close=")" open="(">
+                  #{id}
+              </foreach>
+          </if>
+    </select>
+
+</mapper>

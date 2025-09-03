@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lkt.tunnelFire.web.user.mapper.SysUserMapper">
+<select id="getAllUser" resultType="com.lkt.tunnelFire.web.user.entity.SysUser">
+    select * from sys_user where sys_user.is_del=0
+</select>
+    <select id="getAllOrg" resultType="com.lkt.tunnelFire.web.user.entity.SysOrg">
+    select * from sys_org where sys_org.is_del=0
+</select>
+
+
+    <select id="getUsersByOrg" resultType="com.lkt.tunnelFire.web.user.entity.SysUser">
+         select * from sys_user where sys_user.is_del=0
+         and sys_user.org_id=#{orgId}
+    </select>
+
+
+    <select id="findUserByAccount" resultType="com.lkt.tunnelFire.web.user.entity.SysUser">
+        select * from sys_user where sys_user.is_del=0
+         and sys_user.account=#{account}
+    </select>
+</mapper>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebSocket Example</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pako/2.0.3/pako_inflate.min.js"></script>
+    <script> // 1. 创建一个 WebSocket 对象
+    let socket = new WebSocket("ws://127.0.0.1:10011//websocket/");
+
+     // 设置接收二进制数据
+                socket.binaryType = 'arraybuffer';
+
+    // let socket = new WebSocket("ws://192.168.110.251:9983/api/ws/querySocket/3");
+    // 2. 监听 WebSocket 连接事件
+    socket.addEventListener("open", function (event) {
+        console.log("WebSocket connected:", event);
+    });
+    // 3. 监听 WebSocket 收到消息事件
+    socket.addEventListener("message", function (event) {
+    if (event.data instanceof ArrayBuffer) {
+                        handleBinaryMessage(event.data);
+                    } else {
+                    console.log("Received unexpected data:", event.data);
+                        logElement.textContent += `Received unexpected text data: ${event.data}\n`;
+                    }
+    });
+
+
+
+    // 4. 监听 WebSocket 关闭事件
+    socket.addEventListener("close", function (event) {
+        console.log("WebSocket closed:", event);
+    });
+
+
+
+    // 5. 监听 WebSocket 出错事件
+    socket.addEventListener("error", function (event) {
+        console.error("WebSocket error:", event);
+    });
+
+    function sendMessage() {
+        let message = document.getElementById("messageInput").value;
+        if (message) {
+            socket.send(message);
+        }
+    }
+
+
+
+        function handleBinaryMessage(arrayBuffer) {
+            // 使用pako解压数据
+            const decompressedData = pako.inflate(new Uint8Array(arrayBuffer), { to: 'string' });
+            //截取decompressedData 1-14位数据
+            console.log(decompressedData);
+           // console.log(decompressedData.substring(1, 14));
+            //decompressedData = decompressedData.toString().substring(1, 14);
+            //decompressedData = decompressedData.toString().substring(1, 14);
+<!--           打印当前时间，及decompressedData-->
+          // console.log(new Date().getTime(), decompressedData.substring(1, 14));
+<!--            console.log(decompressedData);-->
+        }
+
+    </script>
+</head>
+<body>
+<h1>WebSocket Example</h1>
+<input type="text" id="messageInput" placeholder="Type your message here...">
+<button onclick="sendMessage()">Send</button>
+</body>
+</html>

@@ -1,0 +1,8 @@
+
+##登录接口
+POST http://localhost:9999/user/login
+Content-Type: application/json
+{"username":"1111","password":"12345"}
+
+
+###
